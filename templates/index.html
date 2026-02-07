@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Overlay App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <h1>Image Overlay</h1>
+            <p class="subtitle">Place an overlay on base images and export as WebP</p>
+        </header>
+
+        <form id="overlay-form" class="form" enctype="multipart/form-data">
+            <section class="card">
+                <h2>Background images</h2>
+                <p class="hint">Select one or more base images. The overlay will be applied to each.</p>
+                <div class="dropzone" id="base-dropzone">
+                    <input type="file" id="base-images" name="base_images" multiple accept="image/png,image/jpeg,image/jpg,image/webp,image/bmp,image/gif" hidden>
+                    <span class="dropzone-text" id="base-label">Drop images here or click to browse</span>
+                    <span class="dropzone-count" id="base-count"></span>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2>Overlay image</h2>
+                <p class="hint">The image to place on top of each background.</p>
+                <div class="dropzone dropzone-single" id="overlay-dropzone">
+                    <input type="file" id="overlay-image" name="overlay" accept="image/png,image/jpeg,image/jpg,image/webp,image/bmp,image/gif" hidden>
+                    <span class="dropzone-text" id="overlay-label">Drop overlay image or click to browse</span>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2>Position</h2>
+                <div class="position-grid">
+                    <label class="radio-option">
+                        <input type="radio" name="position" value="center" checked>
+                        <span>Center</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="position" value="top-left">
+                        <span>Top Left</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="position" value="top-right">
+                        <span>Top Right</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="position" value="bottom">
+                        <span>Bottom</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="position" value="bottom-left">
+                        <span>Bottom Left</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="position" value="bottom-right">
+                        <span>Bottom Right</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="position" value="custom">
+                        <span>Custom</span>
+                    </label>
+                </div>
+                <div class="custom-coords" id="custom-coords">
+                    <label>
+                        <span>X (px from left):</span>
+                        <input type="number" name="custom_x" value="0" min="0">
+                    </label>
+                    <label>
+                        <span>Y (px from top):</span>
+                        <input type="number" name="custom_y" value="0" min="0">
+                    </label>
+                </div>
+            </section>
+
+            <div class="actions">
+                <button type="submit" class="btn btn-primary" id="submit-btn" disabled>
+                    Overlay & Download WebP
+                </button>
+            </div>
+
+            <div class="status" id="status"></div>
+        </form>
+    </div>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
